@@ -462,7 +462,7 @@ function convertToTransport(truck, transportLabel)
 	const tPos = camMakePos(truck);
 
 	// Get the un-modified name of this truck
-	const standardName = _("Truck") + " " + camGetCompNameFromId(tBody, "Body") + " " + camGetCompNameFromId(tProp, "Propulsion");
+	const standardName = camNameTemplate("Spade1Mk1", tBody, tProp);
 
 	let newName;
 	if (oldTruckName === standardName)
@@ -542,7 +542,7 @@ function convertToTruck(transTruck)
 	const tPos = camMakePos(transTruck);
 
 	// Get the un-modified name of this truck
-	const standardName = _("Transport Truck") + " " + camGetCompNameFromId(tBody, "Body") + " " + camGetCompNameFromId(tProp, "Propulsion");
+	const standardName = camNameTemplate("Spade1Trans", tBody, tProp);
 
 	let newName;
 	if (oldTruckName === standardName)
