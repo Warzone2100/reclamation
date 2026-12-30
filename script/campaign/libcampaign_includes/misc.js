@@ -788,53 +788,46 @@ function camArrayReplaceWith(array, item1, item2)
 	return array;
 }
 
-//;; ## camGetCompStats(compName, compType[, player])
+//;; ## camGetCompStats(compId, compType[, player])
 //;;
 //;; Returns stats about the given component from the global Stats data structure.
 //;; If a player is provided, look up stats from their specified Upgrades structure,
 //;; which contains stats that can be modified through research upgrades.
-//;; For example, `camGetCompStats("Lancer", "Weapon", CAM_HUMAN_PLAYER)` can be used
+//;; For example, `camGetCompStats("Rocket-LtA-T", "Weapon", CAM_HUMAN_PLAYER)` can be used
 //;; to get the current stats of the player's Lancer rockets.
 //;; ```compType``` can be "Body", "Brain", "Building", "Construct", "ECM", "Propulsion",
 //;; "Repair", "Sensor" or "Weapon".
 //;;
-//;; @param {string} compName
+//;; @param {string} compId
 //;; @param {string} compType
 //;; @param {number} player
 //;; @returns {Object}
 //;; 
-function camGetCompStats(compName, compType, player)
+function camGetCompStats(compId, compType, player)
 {
 	if (camDef(player))
 	{
-		return Upgrades[player][compType][compName];
+		return Upgrades[player][compType][compId];
 	}
 	else
 	{
-		return Stats[compType][compName];
+		return Stats[compType][compId];
 	}
 }
 
 //;; ## camGetCompNameFromId(compId, compType)
 //;;
-//;; Returns the external name of a component from it's internal ID name.
+//;; Returns the untranslated name of a component. Only use this for text that the player sees.
 //;; For example, `camGetCompNameFromId("Rocket-LtA-T", "Weapon")` returns "Lancer".
 //;;
-//;; @param {string} compName
+//;; @param {string} compId
 //;; @param {string} compType
 //;; @returns {string}
 //;; 
 function camGetCompNameFromId(compId, compType)
 {
-	// FIXME: O(n) lookup here
-	const compList = Stats[compType];
-	for (let compName in compList)
-	{
-		if (compList[compName].Id === compId)
-		{
-			return compName;
-		}
-	}	
+	const stats = Stats[compType][compId];
+	return camDef(stats) ? stats.FullName : undefined;
 }
 
 // Simple wrapper for enumStruct. Allows the use of ALL_PLAYERS.
@@ -996,8 +989,7 @@ function camDroidMatchesTemplate(droid, template)
 function camFactoryCanProduceTemplate(template, factory)
 {
 	// First, check if the factory has enough modules to produce the template's body
-	const bodyName = camGetCompNameFromId(template.body, "Body"); // Returns a body's name (e.g. "Cobra")
-	const bodySize = camGetCompStats(bodyName, "Body").Size; // Get body size (NOTE: The capitalization of "Size" is correct here!)
+	const bodySize = camGetCompStats(template.body, "Body").Size; // Get body size (NOTE: The capitalization of "Size" is correct here!)
 	// Return false if the body size is too large for the factory
 	if (factory.modules < bodySize) return false;
 

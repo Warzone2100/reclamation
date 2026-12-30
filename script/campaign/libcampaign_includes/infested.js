@@ -104,7 +104,7 @@ function __camInfestObj(obj, fromPlayer)
 	{
 		// Structure absorbed; replace it with an infested variant if applicable
 
-		const structId = camGetCompStats(obj.name, "Building").Id;
+		const structId = obj.statId;
 		const __IS_FACTORY = obj.stattype === FACTORY || obj.stattype === CYBORG_FACTORY; // Ignore VTOL Factories...
 
 		let infStructId;
@@ -136,7 +136,7 @@ function __camInfestObj(obj, fromPlayer)
 		// Check if there's an Infested variant of this structure to swap to
 		// NOTE: Don't swap structures that aren't fully built
 		// NOTE: Also don't swap Oil Derricks, since WZ doesn't seem to like that
-		if (obj.status === BUILT && structId !== "A0ResourceExtractor" && camDef(camGetCompNameFromId(infStructId, "Building")))
+		if (obj.status === BUILT && structId !== "A0ResourceExtractor" && camDef(camGetCompStats(infStructId, "Building")))
 		{
 			// Infested variant exists; remove this object and replace it with a new structure
 			const structInfo = {
@@ -331,6 +331,6 @@ function __camIsLegalInfDroid(droid)
 		|| droid.droidType === DROID_REPAIR 
 		|| droid.droidType === DROID_SENSOR 
 		|| droid.isVTOL
-		|| (droid.droidType === DROID_WEAPON && camGetCompStats(droid.weapons[0].fullname, "Weapon").MaxRange > (18 * 128)) // NOTE: "MaxRange" is correct here!
+		|| (droid.droidType === DROID_WEAPON && camGetCompStats(droid.weapons[0].id, "Weapon").MaxRange > (18 * 128)) // NOTE: "MaxRange" is correct here!
 	);
 }

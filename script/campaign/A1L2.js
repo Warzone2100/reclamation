@@ -543,8 +543,7 @@ function eventDestroyed(obj)
 	else if (obj.player === MIS_NASDA || obj.player === MIS_CLAYDE)
 	{
 		// If an important structure is destroyed, just quietly replace it
-		// NOTE: ".Id" is correct here!
-		addStructure(camGetCompStats(obj.name, "Building").Id, obj.player, obj.x * 128, obj.y * 128);
+		addStructure(obj.statId, obj.player, obj.x * 128, obj.y * 128);
 
 		// This won't replace the modules on the power generators, but oh well :/
 	}
